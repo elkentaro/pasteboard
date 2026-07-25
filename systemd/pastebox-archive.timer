@@ -1,0 +1,11 @@
+[Unit]
+Description=Run PasteBox maintenance daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=15m
+Unit=pastebox-archive.service
+
+[Install]
+WantedBy=timers.target

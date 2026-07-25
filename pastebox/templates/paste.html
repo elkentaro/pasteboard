@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ paste.title }} · PasteBox{% endblock %}
+{% block content %}
+<article id="paste-view" class="paste-view" data-encrypted="{{ 1 if paste.encrypted else 0 }}" data-paste-id="{{ paste.id }}">
+  <div class="page-heading">
+    <div>
+      <h1>{{ paste.title }}</h1>
+      <div class="metadata"><span>{{ paste.created_at[:10] }}</span><span>{{ paste.image_count }} image{% if paste.image_count != 1 %}s{% endif %}</span><span>{{ paste.total_bytes|filesize }}</span>{% if paste.encrypted %}<span class="badge">Encrypted</span>{% endif %}</div>
+    </div>
+    {% if images and paste.encrypted %}<button id="download-all" class="button">Download all images</button>{% elif images %}<a class="button" href="{{ url_for('main.download_all', paste_id=paste.id) }}">Download all images</a>{% endif %}
+  </div>
+  <div id="creator-actions"></div>
+
+  {% if paste.encrypted %}
+    <section id="key-required" class="key-panel">
+      <h2>Decryption key required</h2>
+      <p>Use the full shared URL or paste its key below.</p>
+      <div class="copy-row"><input id="decryption-key" autocomplete="off"><button id="apply-key" class="button primary">Decrypt</button></div>
+      <div id="decrypt-error" class="form-error" hidden></div>
+    </section>
+  {% endif %}
+
+  <section id="paste-content" {% if paste.encrypted %}hidden{% endif %}>
+    {% if paste.text_content %}
+      <h2>Text</h2>
+      <div id="paste-text" class="paste-text">{% if not paste.encrypted %}{{ paste.text_content }}{% endif %}</div>
+    {% endif %}
+    {% if images %}
+      <h2>Images</h2>
+      <div id="gallery" class="gallery">
+      {% for image in images %}
+        <figure class="gallery-item" data-image-id="{{ image.id }}" data-name="{{ image.original_name }}" data-mime="{{ image.mime_type }}" data-url="{{ url_for('main.paste_image', paste_id=paste.id, image_id=image.id) }}" {% if image.thumbnail_name %}data-thumb-url="{{ url_for('main.paste_thumbnail', paste_id=paste.id, image_id=image.id) }}"{% endif %}>
+          {% if not paste.encrypted %}
+            <a href="{{ url_for('main.paste_image', paste_id=paste.id, image_id=image.id) }}" target="_blank"><img loading="lazy" src="{{ url_for('main.paste_thumbnail', paste_id=paste.id, image_id=image.id) if image.thumbnail_name else url_for('main.paste_image', paste_id=paste.id, image_id=image.id) }}" alt=""></a>
+            <figcaption><span>{{ image.original_name }}</span><a href="{{ url_for('main.paste_image', paste_id=paste.id, image_id=image.id, download=1) }}">Download</a></figcaption>
+          {% else %}
+            <div class="image-placeholder">Encrypted image</div>
+          {% endif %}
+        </figure>
+      {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+</article>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Past pastes · PasteBox{% endblock %}
+{% block content %}
+<h1>Past pastes</h1>
+<p>Searchable metadata for automatically archived pastes. Full content is retained for administrators.</p>
+<form class="filter-form" method="get">
+  <input name="q" value="{{ search }}" placeholder="Search title or text preview" aria-label="Search">
+  <label>From <input type="date" name="from" value="{{ date_from }}"></label>
+  <label>To <input type="date" name="to" value="{{ date_to }}"></label>
+  <button class="button primary">Search</button>
+</form>
+{% if pastes %}
+<div class="paste-list">
+{% for paste in pastes %}
+  <article class="paste-card">
+    <div class="card-heading"><h2>{{ paste.title }}</h2>{% if paste.encrypted %}<span class="badge">Encrypted</span>{% endif %}</div>
+    {% if paste.text_preview and not paste.encrypted %}<pre class="preview">{{ paste.text_preview }}</pre>{% endif %}
+    <div class="metadata"><span>Created {{ paste.created_at[:10] }}</span><span>Archived {{ paste.archived_at[:10] }}</span><span>ID {{ paste.id }}</span><span>{{ paste.image_count }} images</span><span>{{ paste.total_bytes|filesize }}</span></div>
+  </article>
+{% endfor %}
+</div>
+{% include "_pagination.html" %}
+{% else %}<div class="empty-state"><h2>No matching archived pastes</h2></div>{% endif %}
+{% endblock %}
+

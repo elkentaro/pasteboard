@@ -1,0 +1,27 @@
+[pastebox]
+host = 0.0.0.0
+port = 9911
+database = data/pastebox.db
+active_dir = data/active
+archive_dir = data/archive
+temp_dir = data/tmp
+
+admin_username = admin
+admin_password_hash = REPLACE_WITH_SETUP_GENERATED_HASH
+session_secret = REPLACE_WITH_SETUP_GENERATED_SECRET
+
+max_images = 10
+max_image_mb = 30
+max_paste_mb = 40
+max_text_mb = 1
+archive_after_days = 30
+temp_retention_hours = 24
+uploads_per_hour = 50
+login_failures = 5
+login_window_minutes = 15
+page_size = 25
+max_active_storage_mb = 0
+
+lan_only = true
+allowed_networks = 127.0.0.0/8, ::1/128, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+

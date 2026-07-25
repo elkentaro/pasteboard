@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Archived · PasteBox{% endblock %}
+{% block content %}
+<div class="empty-state">
+  <h1>This paste is archived</h1>
+  <p>Its active content is no longer publicly available. Metadata may be listed under Past pastes.</p>
+  <a class="button" href="{{ url_for('main.past_pastes') }}">Browse past pastes</a>
+</div>
+{% endblock %}
+

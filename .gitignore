@@ -1,0 +1,16 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.py[cod]
+pastebox.cfg
+data/*
+!data/.gitkeep
+systemd/*.generated
+build/
+dist/
+*.egg-info/
+coverage.xml
+.coverage
+.mypy_cache/
+.ruff_cache/

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete paste · PasteBox{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Delete “{{ paste.title }}”?</h1>
+  <p>This removes it from public view. The full paste remains in the administrator-only archive.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="button danger" type="submit">Delete paste</button>
+    <a class="button" href="{{ url_for('main.view_paste', paste_id=paste.id) }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
+

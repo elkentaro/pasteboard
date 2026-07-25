@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Active pastes · PasteBox{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>Active pastes</h1><p>Publicly listed on this local network. Newest first.</p></div>
+</div>
+{% if pastes %}
+  <div class="paste-list">
+  {% for paste in pastes %}
+    <article class="paste-card">
+      <div class="card-heading">
+        <h2><a href="{{ url_for('main.view_paste', paste_id=paste.id) }}">{{ paste.title }}</a></h2>
+        {% if paste.encrypted %}<span class="badge">Encrypted</span>{% endif %}
+      </div>
+      {% if paste.first_image_id and not paste.encrypted %}
+        <a class="index-thumbnail" href="{{ url_for('main.view_paste', paste_id=paste.id) }}"><img loading="lazy" src="{{ url_for('main.paste_thumbnail', paste_id=paste.id, image_id=paste.first_image_id) if paste.first_thumbnail_name else url_for('main.paste_image', paste_id=paste.id, image_id=paste.first_image_id) }}" alt=""></a>
+      {% endif %}
+      {% if paste.text_preview and not paste.encrypted %}<pre class="preview">{{ paste.text_preview }}</pre>{% endif %}
+      <div class="metadata">
+        <span>{{ paste.created_at[:10] }}</span><span>{{ paste.image_count }} image{% if paste.image_count != 1 %}s{% endif %}</span><span>{{ paste.total_bytes|filesize }}</span>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state"><h2>No active pastes</h2><p>Create the first text or image paste.</p></div>
+{% endif %}
+{% endblock %}

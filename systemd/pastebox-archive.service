@@ -1,0 +1,14 @@
+[Unit]
+Description=Archive expired PasteBox content and remove abandoned uploads
+
+[Service]
+Type=oneshot
+User=pastebox
+Group=pastebox
+WorkingDirectory=/opt/pastebox
+Environment=PASTEBOX_CONFIG=/opt/pastebox/pastebox.cfg
+ExecStart=/opt/pastebox/.venv/bin/python -m pastebox.cli maintain
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/pastebox/data

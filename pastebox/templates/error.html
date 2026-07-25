@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Error · PasteBox{% endblock %}
+{% block content %}<div class="empty-state"><h1>{{ error.code }}</h1><p>{{ error.description }}</p><a class="button" href="{{ url_for('main.index') }}">Return home</a></div>{% endblock %}
+

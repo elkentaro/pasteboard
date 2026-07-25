@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Manage {{ paste.title }} · PasteBox{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ paste.title }}</h1><div class="metadata"><span>ID {{ paste.id }}</span><span>{{ paste.status }}</span><span>{{ paste.total_bytes|filesize }}</span>{% if paste.encrypted %}<span class="badge">Encrypted; URL key required to decrypt</span>{% endif %}</div></div></div>
+{% if not paste.encrypted and paste.text_content %}<h2>Text</h2><div class="paste-text linkify">{{ paste.text_content }}</div>{% endif %}
+{% if paste.status == 'active' %}<p><a class="button" href="{{ url_for('main.view_paste', paste_id=paste.id) }}">Open active paste</a></p>{% endif %}
+{% if paste.archive_filename %}<p><a class="button" href="{{ url_for('main.admin_download_archive', paste_id=paste.id) }}">Download cold-storage ZIP</a></p>{% endif %}
+<div class="admin-actions">
+  {% if paste.status != 'active' %}<form method="post" action="{{ url_for('main.admin_restore', paste_id=paste.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary">Restore for 30 days</button></form>{% endif %}
+  <form method="post" action="{{ url_for('main.admin_delete', paste_id=paste.id) }}" data-confirm="Permanently delete this paste and all retained content? This cannot be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button danger">Permanently delete</button></form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin · PasteBox{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>Administration</h1><p>Active {{ counts.get('active', 0) }} · Public archive {{ counts.get('archived', 0) }} · Hidden archive {{ counts.get('creator_hidden', 0) }}</p></div>
+  <form method="post" action="{{ url_for('main.admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button">Log out</button></form>
+</div>
+<form class="filter-form"><input name="q" value="{{ search }}" placeholder="Search ID, title, or preview"><button class="button primary">Search</button></form>
+<form id="batch-delete-form" method="post" action="{{ url_for('main.admin_batch_delete') }}" data-confirm-selected="Permanently delete the selected pastes and all retained content? This cannot be undone.">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="batch-actions">
+    <label class="select-all-control"><input id="select-all-pastes" type="checkbox"> Select all</label>
+    <span id="selected-count">0 selected</span>
+    <button id="delete-selected" class="button danger" type="submit" disabled>Delete selected</button>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th class="checkbox-column"><span class="sr-only">Select</span></th><th>Title</th><th>ID</th><th>Status</th><th>Created</th><th>Size</th><th></th></tr></thead>
+    <tbody>
+    {% for paste in pastes %}
+      <tr>
+        <td class="checkbox-column"><input class="paste-select" type="checkbox" name="paste_ids" value="{{ paste.id }}" aria-label="Select {{ paste.title }}"></td>
+        <td>{{ paste.title }}</td>
+        <td><code>{{ paste.id }}</code></td>
+        <td>{{ paste.status }}</td>
+        <td>{{ paste.created_at[:10] }}</td>
+        <td>{{ paste.total_bytes|filesize }}</td>
+        <td><a class="button compact" href="{{ url_for('main.admin_paste', paste_id=paste.id) }}">Manage</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</form>
+{% endblock %}

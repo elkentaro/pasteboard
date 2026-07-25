@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pastebox"
+version = "0.1.0"
+description = "Local-network Flask application for sharing plain text and image galleries."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "PasteBox contributors" }
+]
+keywords = ["flask", "pastebin", "self-hosted", "local-network"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Flask",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+]
+dependencies = [
+  "Flask==3.1.2",
+  "waitress==3.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.0.3",
+]
+
+[project.scripts]
+pastebox = "pastebox.serve:main"
+pastebox-maintain = "pastebox.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pastebox*"]
+
+[tool.setuptools.package-data]
+pastebox = [
+  "static/*.css",
+  "static/*.js",
+  "static/vendor/*",
+  "templates/*.html",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,21 @@
+[Unit]
+Description=PasteBox local paste and image sharing
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pastebox
+Group=pastebox
+WorkingDirectory=/opt/pastebox
+Environment=PASTEBOX_CONFIG=/opt/pastebox/pastebox.cfg
+ExecStart=/opt/pastebox/.venv/bin/python -m pastebox.serve
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/pastebox/data
+
+[Install]
+WantedBy=multi-user.target

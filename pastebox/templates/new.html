@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}New paste · PasteBox{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Create a paste</h1>
+  <p>Share text, up to {{ limits.images }} images, or both. The combined original content limit is {{ limits.paste_bytes|filesize }}.</p>
+
+  <form id="paste-form" data-batch-token="{{ batch_token }}" data-limits='{{ limits|tojson }}'>
+    <fieldset id="encryption-choice">
+      <legend>Privacy</legend>
+      <label class="choice"><input type="radio" name="encrypted" value="0" checked> <span><strong>Not encrypted</strong><small>Anyone with LAN access can read it.</small></span></label>
+      <label class="choice"><input type="radio" name="encrypted" value="1"> <span><strong>Encrypt in this browser</strong><small>The URL key is required to view it. On HTTP, network interception remains possible.</small></span></label>
+    </fieldset>
+
+    <label for="title">Title <span class="muted">(optional)</span></label>
+    <input id="title" name="title" maxlength="200" placeholder="Untitled paste">
+
+    <label for="text">Text or URLs <span class="muted">(optional, plain text)</span></label>
+    <textarea id="text" name="text" rows="10" maxlength="{{ limits.text_bytes }}" placeholder="Paste notes, links, or other plain text"></textarea>
+    <div class="field-note"><span id="text-size">0 B</span> of {{ limits.text_bytes|filesize }}</div>
+
+    <label>Images <span class="muted">(optional)</span></label>
+    <div id="drop-zone" class="drop-zone" tabindex="0">
+      <input id="image-input" type="file" accept="image/jpeg,image/png,image/gif" multiple hidden>
+      <strong>Drop images here</strong>
+      <span>or</span>
+      <button class="button" type="button" id="choose-images">Choose photos or camera</button>
+      <small>JPEG, PNG, GIF and animated GIF · {{ limits.image_bytes|filesize }} each · selected order is preserved</small>
+    </div>
+    <div id="upload-list" class="upload-list" aria-live="polite"></div>
+    <div id="total-size" class="field-note">Total original content: 0 B / {{ limits.paste_bytes|filesize }}</div>
+    <div id="form-error" class="form-error" role="alert" hidden></div>
+    <button id="create-button" class="button primary large" type="submit">Create paste</button>
+  </form>
+
+  <section id="created-result" class="created-result" hidden>
+    <h2>Paste created</h2>
+    <label for="share-url">Share URL</label>
+    <div class="copy-row"><input id="share-url" readonly><button class="button" data-copy="share-url">Copy</button></div>
+    <label for="delete-url">Creator deletion URL</label>
+    <div class="copy-row"><input id="delete-url" readonly><button class="button" data-copy="delete-url">Copy</button></div>
+    <p class="warning">Save the deletion URL. It cannot be recovered later.</p>
+    <div id="qr-code" class="qr-code" aria-label="Share URL QR code"></div>
+    <a id="open-paste" class="button primary" href="#">Open paste</a>
+  </section>
+</div>
+{% endblock %}
+
